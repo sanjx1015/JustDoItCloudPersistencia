@@ -76,11 +76,19 @@
 
                     <button type="submit">Crear tarea</button>
                 </form>
+
                 <div th:each="task : ${user.tasks.?[status.name() == 'PENDING']}">
                     <div class="task-item pending">
                         <div class="task-desc" th:text="${task.description}">Descripción de la tarea...</div>
                         <div>
                             <strong>Fecha límite:</strong>
+
+                            <form method="POST"  th:action="@{/user/tasks/avanzar}">
+                                <input type="hidden" name="taskId" th:value="${task.id}">
+                                <button type="submit">Avanzar</button>
+                            </form>
+
+
                             <span th:text="${task.deadline != null} ? ${#temporals.format(task.deadline, 'dd/MMMM/yyyy')} : 'No especificada'">
                                 No especificada
                             </span>
@@ -94,7 +102,14 @@
                 <h3>En progreso</h3>
                 <div th:if="${#lists.isEmpty(user.tasks.?[status.name() == 'INPROGRESS'])}">
                     No hay tareas en progreso.
+
+                    <form method="POST"  th:action="@{/user/tasks/avanzar}">
+                        <input type="hidden" name="taskId" th:value="${task.id}">
+                        <button type="submit">Avanzar</button>
+                    </form>
+
                 </div>
+
                 <div th:each="task : ${user.tasks.?[status.name() == 'INPROGRESS']}">
                     <div class="task-item inprogress">
                         <div class="task-desc" th:text="${task.description}">Descripción de la tarea...</div>

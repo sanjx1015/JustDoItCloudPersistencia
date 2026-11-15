@@ -16,8 +16,10 @@ import java.util.List;
 public class User {
     @Id
     private final Long id;
+
     @Column("user_name")
     private final String username;
+
     private final String name;
     private final String email;
     private final Type type;

@@ -21,7 +21,7 @@ public class Task {
     private final LocalDateTime createdAt;
     private final LocalDate deadline;
     @NotNull
-    private final Status status;
+    private Status status;
 
     @Column("user_id")
     private Long userId;
@@ -29,6 +29,15 @@ public class Task {
     public enum Status {
         PENDING,
         INPROGRESS,
-        DONE
+        DONE;
+
+        public Status avanzar() {
+            switch(this){
+                case PENDING: return INPROGRESS;
+                case INPROGRESS: return DONE;
+                default: throw new IllegalStateException("La tarea esta completada");
+            }
+        }
     }
+
 }

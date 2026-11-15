@@ -24,4 +24,14 @@ public class TaskService {
         task.setUserId(user.getId());
         taskRepository.save(task);
     }
+
+    public void siguienteTask(Long taskId){
+        Task tarea = taskRepository.findById(taskId)
+                .orElseThrow(() -> new RuntimeException("Id equivocado"));
+        Task.Status nuevo = tarea.getStatus().avanzar();
+
+        tarea.setStatus(nuevo);
+        taskRepository.save(tarea);
+
+    }
 }

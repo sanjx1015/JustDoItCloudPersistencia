@@ -26,8 +26,11 @@ public class UserTasksController {
 
     @GetMapping
     public String showUserTasks(Model model) {
-        model.addAttribute("newTask", new Task( null, "", LocalDateTime.now(), null, Task.Status.INPROGRESS));
+        Task newTask= new Task(1L, "", LocalDateTime.now(), null);
         // Retrieve user tasks and add to user object in session
+        newTask.setStatus(Task.Status.INPROGRESS);
+        model.addAttribute("newTask", newTask);
+
         User user = (User) model.getAttribute("user");
         if (user != null) {
             user.setTasks(taskService.getTasksForUser(user));
@@ -48,4 +51,12 @@ public class UserTasksController {
         taskService.addTaskToUser(user, newTask);
         return "redirect:/user/tasks";
     }
+
+    @PostMapping("/avanzar")
+    public String avanzarTarea(@RequestParam Long taskId){
+        taskService.siguienteTask(taskId);
+
+        return "redirect:/user/tasks";
+    }
+
 }
